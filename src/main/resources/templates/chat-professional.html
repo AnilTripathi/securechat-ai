@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Professional Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link th:href="@{/css/chat.css}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-xl-8 col-lg-10">
+                <div class="main-container">
+                    <div class="chat-header">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <div class="position-relative me-3">
+                                    <div class="avatar ai-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="status-indicator"></div>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0">AI Assistant</h4>
+                                    <small class="opacity-75">Powered by OpenAI</small>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <small class="opacity-75">Online</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container" id="chatContainer">
+                        <div th:if="${userMessage}" class="message-wrapper">
+                            <div class="d-flex align-items-start justify-content-end">
+                                <div class="message-user p-3 me-3">
+                                    <div class="message-content" th:text="${userMessage}"></div>
+                                </div>
+                                <div class="avatar user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${response}" class="message-wrapper">
+                            <div class="d-flex align-items-start">
+                                <div class="avatar ai-avatar me-3">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-ai p-3 flex-grow-1">
+                                    <div class="message-content" id="aiResponse" th:attr="data-content=${response}"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:unless="${userMessage}" class="text-center py-5">
+                            <div class="avatar ai-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h5 class="text-muted mb-2">Welcome to AI Assistant</h5>
+                            <p class="text-muted">Start a conversation by typing your message below</p>
+                        </div>
+                    </div>
+                    
+                    <div class="input-section">
+                        <form id="chatForm" method="post" th:action="@{/chat}">
+                            <div class="progress-container" id="progressContainer">
+                                <div class="progress">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                         role="progressbar" style="width: 100%"></div>
+                                </div>
+                                <div class="typing-indicator mt-2">
+                                    <span>AI is thinking</span>
+                                    <div class="typing-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex gap-3 align-items-end">
+                                <div class="flex-grow-1">
+                                    <textarea id="message" name="message" class="form-control message-input" 
+                                             rows="1" placeholder="Type your message here..." 
+                                             required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane me-2"></i>Send
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Render markdown content
+        document.addEventListener('DOMContentLoaded', function() {
+            const aiResponse = document.getElementById('aiResponse');
+            if (aiResponse && aiResponse.dataset.content) {
+                aiResponse.innerHTML = marked.parse(aiResponse.dataset.content);
+            }
+            
+            // Scroll to bottom
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+
+        // Form submission
+        document.getElementById('chatForm').addEventListener('submit', function() {
+            const progressContainer = document.getElementById('progressContainer');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            progressContainer.style.display = 'block';
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+        });
+
+        // Auto-resize textarea
+        const messageInput = document.getElementById('message');
+        messageInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+        
+        // Enter to send (Shift+Enter for new line)
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('chatForm').submit();
+            }
+        });
+    </script>
+</body>
+</html>
