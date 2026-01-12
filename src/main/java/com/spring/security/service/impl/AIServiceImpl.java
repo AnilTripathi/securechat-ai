@@ -1,10 +1,10 @@
-package com.demo.ai.service.impl;
+package com.spring.security.service.impl;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.demo.ai.service.AIService;
+import com.spring.security.service.AIService;
 
 @Service
 public class AIServiceImpl implements AIService {

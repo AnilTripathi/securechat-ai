@@ -1,4 +1,4 @@
-package com.demo.ai.config;
+package com.spring.security.config;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.context.annotation.Bean;

@@ -1,4 +1,4 @@
-package com.demo.ai.config;
+package com.spring.security.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -12,8 +12,8 @@ public class OpenApiConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Demo AI API")
+                        .title("Spring Security Demo AI API")
                         .version("1.0")
-                        .description("Spring Boot AI application with OpenAI integration"));
+                        .description("Spring Security Demo AI application with OpenAI integration"));
     }
 }

@@ -1,4 +1,4 @@
-package com.demo.ai.service;
+package com.spring.security.service;
 
 import org.springframework.stereotype.Service;
 

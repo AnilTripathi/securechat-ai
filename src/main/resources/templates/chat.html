@@ -1,126 +1,30 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/layout :: layout}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Chat</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <style type="text/css">
-        .chat-container { 
-            max-height: 500px; 
-            overflow-y: auto; 
-            background-color: #f7f7f8;
-            border-radius: 8px;
-            padding: 20px;
-        }
-        .message-user { 
-            background-color: #2f2f2f;
-            color: white;
-            margin-left: 20%;
-            border-radius: 18px;
-        }
-        .message-ai { 
-            background-color: white;
-            border: 1px solid #e5e5e5;
-            margin-right: 20%;
-            border-radius: 18px;
-        }
-        .message-ai .content {
-            line-height: 1.6;
-            font-size: 14px;
-        }
-        .message-ai h1, .message-ai h2, .message-ai h3 {
-            margin-top: 1.5em;
-            margin-bottom: 0.5em;
-            font-weight: 600;
-        }
-        .message-ai p {
-            margin-bottom: 1em;
-        }
-        .message-ai ul, .message-ai ol {
-            margin-bottom: 1em;
-            padding-left: 1.5em;
-        }
-        .message-ai li {
-            margin-bottom: 0.5em;
-        }
-        .message-ai code {
-            background-color: #f4f4f4;
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
-        .message-ai pre {
-            background-color: #f4f4f4;
-            padding: 12px;
-            border-radius: 6px;
-            overflow-x: auto;
-            margin: 1em 0;
-        }
-        .message-ai pre code {
-            background: none;
-            padding: 0;
-        }
-        .progress { display: none; }
-        .avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 12px;
-        }
-        .user-avatar {
-            background-color: #10a37f;
-            color: white;
-        }
-        .ai-avatar {
-            background-color: #19c37d;
-            color: white;
-        }
-    </style>
+    <title>Chat - Security App</title>
 </head>
 <body>
-    <div class="container mt-4">
-        <div class="row justify-content-center">
-            <div class="col-md-10">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-white border-bottom">
-                        <h4 class="mb-0 text-center">AI Assistant</h4>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="chat-container" id="chatContainer">
-                            <div th:if="${userMessage}" class="d-flex mb-4 align-items-start">
-                                <div class="avatar user-avatar me-3">U</div>
-                                <div class="message-user p-3 flex-grow-1">
-                                    <div th:text="${userMessage}"></div>
-                                </div>
-                            </div>
-                            <div th:if="${response}" class="d-flex mb-4 align-items-start">
-                                <div class="avatar ai-avatar me-3">AI</div>
-                                <div class="message-ai p-3 flex-grow-1">
-                                    <div class="content" id="aiResponse" th:attr="data-content=${response}"></div>
-                                </div>
-                            </div>
+    <div th:fragment="content">
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-10 mx-auto">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">AI Chat Interface</h5>
                         </div>
-                        
-                        <div class="p-3 border-top">
-                            <form id="chatForm" method="post" th:action="@{/chat}">
-                                <div class="mb-3">
-                                    <textarea id="message" name="message" class="form-control border-0 shadow-sm" 
-                                             rows="3" placeholder="Message AI Assistant..." 
-                                             style="resize: none; border-radius: 12px;" required></textarea>
+                        <div class="card-body">
+                            <div class="chat-container" style="height: 400px; overflow-y: auto; border: 1px solid #dee2e6; padding: 15px; margin-bottom: 20px; background-color: #f8f9fa;">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-robot"></i> Welcome to the AI Chat! Type your message below.
                                 </div>
-                                <div class="progress mb-3" id="progressBar">
-                                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
-                                         role="progressbar" style="width: 100%">Thinking...</div>
-                                </div>
-                                <div class="d-flex justify-content-end">
-                                    <button type="submit" class="btn btn-primary rounded-pill px-4" id="sendBtn">
-                                        Send
+                            </div>
+                            
+                            <form>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Type your message..." id="messageInput">
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="fas fa-paper-plane"></i> Send
                                     </button>
                                 </div>
                             </form>
@@ -130,27 +34,5 @@
             </div>
         </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="text/javascript">
-        // Render markdown content
-        document.addEventListener('DOMContentLoaded', function() {
-            const aiResponse = document.getElementById('aiResponse');
-            if (aiResponse && aiResponse.dataset.content) {
-                aiResponse.innerHTML = marked.parse(aiResponse.dataset.content);
-            }
-        });
-
-        document.getElementById('chatForm').addEventListener('submit', function() {
-            document.getElementById('progressBar').style.display = 'block';
-            document.getElementById('sendBtn').disabled = true;
-        });
-
-        // Auto-resize textarea
-        document.getElementById('message').addEventListener('input', function() {
-            this.style.height = 'auto';
-            this.style.height = this.scrollHeight + 'px';
-        });
-    </script>
 </body>
 </html>

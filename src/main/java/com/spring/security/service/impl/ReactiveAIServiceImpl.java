@@ -1,9 +1,11 @@
-package com.demo.ai.service.impl;
+package com.spring.security.service.impl;
 
-import com.demo.ai.service.ReactiveAIService;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.spring.security.service.ReactiveAIService;
+
 import reactor.core.publisher.Flux;
 
 import java.time.Duration;

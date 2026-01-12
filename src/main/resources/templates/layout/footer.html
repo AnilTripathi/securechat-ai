@@ -1,0 +1,21 @@
+<!-- src/main/resources/templates/layout/footer.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <footer th:fragment="footer" class="bg-dark text-light py-4 mt-5" sec:authorize="isAuthenticated()">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; <span th:text="${#dates.year(#dates.createNow())}">2024</span> Security App. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Powered by Spring Boot & Thymeleaf</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

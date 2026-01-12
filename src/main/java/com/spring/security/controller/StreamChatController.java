@@ -1,9 +1,11 @@
-package com.demo.ai.controller;
+package com.spring.security.controller;
 
-import com.demo.ai.service.ReactiveAIService;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import com.spring.security.service.ReactiveAIService;
+
 import reactor.core.publisher.Flux;
 
 @Controller

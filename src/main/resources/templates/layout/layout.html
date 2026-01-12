@@ -1,0 +1,26 @@
+<!-- src/main/resources/templates/layout/layout.html -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} ?: 'Security App'">Security App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link th:href="@{/css/chat.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Fragment -->
+    <div th:replace="~{layout/header :: header}"></div>
+    
+    <!-- Main Content -->
+    <main th:insert="~{::content}">
+        <!-- Page-specific content will be inserted here -->
+    </main>
+    
+    <!-- Footer Fragment -->
+    <div th:replace="~{layout/footer :: footer}"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

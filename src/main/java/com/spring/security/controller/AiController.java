@@ -1,7 +1,9 @@
-package com.demo.ai.controller;
+package com.spring.security.controller;
 
-import com.demo.ai.service.AIService;
 import org.springframework.web.bind.annotation.*;
+
+import com.spring.security.service.AIService;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

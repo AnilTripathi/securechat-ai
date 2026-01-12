@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/layout :: layout}">
+<head>
+    <title>Home - Security App</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Dashboard</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-success" role="alert">
+                                <h4 class="alert-heading">Login Successful!</h4>
+                                <p>You have successfully logged into the secure application.</p>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title">User Information</h6>
+                                            <p class="card-text">
+                                                <strong>Username:</strong> <span sec:authentication="name">User</span><br>
+                                                <strong>Role:</strong> <span sec:authentication="principal.authorities" class="badge bg-primary">Role</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Session Status</h6>
+                                            <p class="card-text">
+                                                <span class="badge bg-success">Active</span><br>
+                                                <small class="text-muted">Authenticated via Spring Security</small>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
