@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.spring.security.service.AIService;
 
-import io.micrometer.core.ipc.http.HttpSender.Response;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
